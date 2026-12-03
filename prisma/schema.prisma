@@ -1,0 +1,32 @@
+
+generator client {
+  provider           = "prisma-client"
+  output             = "../src/generated/prisma"
+  moduleFormat       = "cjs"
+  importFileExtension = ""
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Trainer {
+  trainerId       Int       @id @default(autoincrement())
+  name String    @db.VarChar(255)
+  email String    @db.VarChar(255)
+  specialty String    @db.VarChar(255)
+  GymClass    GymClass[]
+
+  @@map("trainer")
+}
+
+model GymClass {
+  idGymClass Int    @id @default(autoincrement())
+  name    String @db.VarChar(100)
+  capacity  int
+  trainerId     Int
+
+  trainer Trainer @relation(fields: [trainerId], references: [trainerId])
+
+  @@map("GymClass")
+}
