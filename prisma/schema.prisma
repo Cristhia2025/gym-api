@@ -23,7 +23,7 @@ model Trainer {
 model GymClass {
   idGymClass Int    @id @default(autoincrement())
   name    String @db.VarChar(100)
-  capacity  int
+  capacity  Int
   trainerId     Int
 
   trainer Trainer @relation(fields: [trainerId], references: [trainerId])
